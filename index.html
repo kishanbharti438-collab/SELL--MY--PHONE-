@@ -4,344 +4,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08265c">
-<title>Sell My Phone PRO</title>
-
+<meta name="theme-color" content="#111827">
+<title>Sell My Phone</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5fb;color:#17233b;font-family:Arial,sans-serif}
-header{background:#08265c;color:white;text-align:center;padding:25px 12px}
-header h1{font-size:30px;margin:8px}
-header p{margin:8px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:white;position:sticky;top:0;z-index:5}
-nav button{white-space:nowrap}
-button{background:#0878d1;color:white;border:0;border-radius:9px;padding:12px;cursor:pointer;font-size:15px}
-.container{max-width:700px;margin:auto;padding:12px}
-.card{background:white;padding:17px;margin:13px 0;border-radius:13px;box-shadow:0 3px 12px #0001}
-h2{color:#08265c;font-size:21px}
-input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccd3df;border-radius:8px;font-size:15px}
-.action{width:100%;margin-top:8px}
-.phone-card{border:1px solid #ddd;border-radius:12px;padding:12px;margin:12px 0}
-.phone-card img{width:100%;height:180px;object-fit:contain;background:#f5f7fa}
-.phone-card h3{margin:8px 0}
-.price{color:#078443;font-weight:bold;font-size:21px}
-.small{font-size:13px;color:#667}
-.result{padding:12px;background:#e9f4ff;border-radius:8px;margin-top:10px}
-footer{text-align:center;background:#08265c;color:white;padding:22px}
-.hidden{display:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172033}
+header{background:#111827;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;color:#38bdf8}
+header p{margin:8px 0 0}
+nav{display:flex;justify-content:center;flex-wrap:wrap;background:#1e293b}
+nav button{background:none;color:white;border:0;padding:14px 16px;font-size:14px}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 3px 12px #0001}
+h2{color:#0369a1;font-size:21px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+button.action{background:#0284c7;color:white;border:0;padding:13px 18px;border-radius:8px;font-weight:bold;margin:5px;cursor:pointer}
+button.test{background:#0f766e}
+.result{padding:10px;background:#e0f2fe;border-radius:8px;margin:8px 0}
+.hide{display:none}
+footer{text-align:center;padding:25px;background:#111827;color:white}
+img{max-width:100%;border-radius:10px}
 </style>
 </head>
-
 <body>
 
 <header>
-<div style="font-size:40px">📱</div>
-<h1>Sell My Phone</h1>
-<p>पुराना फोन बेचें और अच्छा फोन खरीदें</p>
-<p>सही कीमत • आसान संपर्क • फोन जांच</p>
+<h1>📱 SELL MY PHONE</h1>
+<p>पुराना मोबाइल बेचें • सही कीमत पाएं • आसान प्रक्रिया</p>
 </header>
 
 <nav>
-<button onclick="show('home')">🏠 होम</button>
-<button onclick="show('buy')">फोन खरीदें</button>
-<button onclick="show('sell')">फोन बेचें</button>
-<button onclick="show('test')">फोन टेस्ट</button>
+<button onclick="show('home')">Home</button>
+<button onclick="show('check')">Mobile Check</button>
+<button onclick="show('sell')">Sell Phone</button>
+<button onclick="show('admin')">Admin</button>
 </nav>
 
-<div class="container">
+<main>
 
 <section id="home">
 <div class="card">
-<h2>📱 Sell My Phone PRO</h2>
-<p>भारत में पुराने और अच्छे मोबाइल खरीदने-बेचने का आसान प्लेटफॉर्म।</p>
-<div class="grid">
-<button onclick="show('buy')">📱 फोन खरीदें</button>
-<button onclick="show('sell')">💰 फोन बेचें</button>
-<button onclick="show('test')">🔧 फोन टेस्ट</button>
-<button onclick="show('buy')">🔍 फोन खोजें</button>
+<h2>अपने पुराने मोबाइल को बेचें</h2>
+<p>अपने मोबाइल की जानकारी भरें और बेचने की रिक्वेस्ट भेजें।</p>
+<button class="action" onclick="show('sell')">मोबाइल बेचें</button>
+<button class="action" onclick="show('check')">मोबाइल चेक करें</button>
 </div>
-</div>
-
 <div class="card">
-<h2>🔥 उपलब्ध मोबाइल</h2>
-<input id="search" placeholder="ब्रांड या मॉडल खोजें..." oninput="renderPhones()">
-<div id="phoneList"></div>
+<h2>हमारी सुविधाएं</h2>
+<p>✓ मोबाइल की जाँच</p>
+<p>✓ मोबाइल की फोटो</p>
+<p>✓ कीमत का अनुमान</p>
+<p>✓ खरीदने की रिक्वेस्ट</p>
+<p>✓ एडमिन डैशबोर्ड</p>
 </div>
 </section>
 
-<section id="buy" class="hidden">
+<section id="check" class="hide">
 <div class="card">
-<h2>📱 मोबाइल खरीदें</h2>
-<input id="search2" placeholder="फोन का नाम खोजें" oninput="renderPhones()">
-<div id="phoneList2"></div>
+<h2>मोबाइल टेस्टिंग सेंटर</h2>
+<p>नीचे दिए गए टेस्ट एक-एक करके करें।</p>
+<div id="tests"></div>
+<div id="testresult" class="result">टेस्ट रिपोर्ट यहां दिखेगी।</div>
+<button class="action" onclick="report()">टेस्ट रिपोर्ट बनाएं</button>
+</div>
+<div class="card">
+<h2>डिवाइस की उपलब्ध जानकारी</h2>
+<div id="device"></div>
+<button class="action" onclick="getDevice()">जानकारी चेक करें</button>
 </div>
 </section>
 
-<section id="sell" class="hidden">
+<section id="sell" class="hide">
 <div class="card">
-<h2>💰 अपना फोन बेचें</h2>
-<form id="sellForm">
+<h2>मोबाइल बेचने का फॉर्म</h2>
+<form id="sellform">
 <label>आपका नाम</label>
-<input id="seller" required placeholder="पूरा नाम">
+<input id="name" required placeholder="अपना नाम">
 
-<label>WhatsApp नंबर</label>
-<input id="sellerPhone" type="tel" required pattern="[0-9]{10}" placeholder="10 अंकों का नंबर">
+<label>मोबाइल नंबर</label>
+<input id="phone" required type="tel" pattern="[0-9]{10}" placeholder="10 अंकों का नंबर">
 
-<label>फोन का ब्रांड</label>
+<label>शहर</label>
+<input id="city" required placeholder="आपका शहर">
+
+<label>मोबाइल कंपनी</label>
 <select id="brand" required>
-<option value="">ब्रांड चुनें</option>
-<option>Samsung</option>
-<option>Apple iPhone</option>
-<option>Vivo</option>
-<option>Oppo</option>
-<option>Redmi</option>
-<option>Realme</option>
-<option>OnePlus</option>
-<option>Motorola</option>
-<option>Nothing</option>
-<option>अन्य</option>
+<option value="">कंपनी चुनें</option>
+<option>Samsung</option><option>Apple</option>
+<option>Vivo</option><option>Oppo</option>
+<option>Realme</option><option>Redmi</option>
+<option>OnePlus</option><option>Motorola</option>
+<option>Nothing</option><option>Other</option>
 </select>
 
 <label>मोबाइल मॉडल</label>
-<input id="model" required placeholder="जैसे Samsung M34">
+<input id="model" required placeholder="जैसे Redmi Note 12">
 
-<div class="grid">
-<div><label>RAM</label>
-<select id="ram"><option>4 GB</option><option>6 GB</option><option>8 GB</option><option>12 GB</option><option>16 GB</option></select></div>
-<div><label>Storage</label>
-<select id="storage"><option>64 GB</option><option>128 GB</option><option>256 GB</option><option>512 GB</option><option>1 TB</option></select></div>
-</div>
-
-<label>फोन की कीमत ₹</label>
-<input id="price" type="number" required placeholder="अपनी कीमत">
-
-<label>फोन की स्थिति</label>
-<select id="condition">
-<option>एकदम अच्छी स्थिति</option>
-<option>अच्छी स्थिति</option>
-<option>सामान्य स्थिति</option>
-<option>फोन में खराबी है</option>
+<label>RAM</label>
+<select id="ram">
+<option>2 GB</option><option>3 GB</option>
+<option>4 GB</option><option>6 GB</option>
+<option>8 GB</option><option>12 GB</option>
+<option>16 GB</option>
 </select>
 
-<label>शहर और पता</label>
-<input id="city" required placeholder="जिला / शहर">
+<label>Storage</label>
+<select id="storage">
+<option>32 GB</option><option>64 GB</option>
+<option>128 GB</option><option>256 GB</option>
+<option>512 GB</option><option>1 TB</option>
+</select>
 
-<label>फोन की फोटो अपलोड करें</label>
-<input id="photo" type="file" accept="image/*" multiple>
-<div id="preview" class="grid"></div>
+<label>मोबाइल की उम्र</label>
+<select id="age">
+<option>6 महीने से कम</option>
+<option>6 महीने से 1 साल</option>
+<option>1 से 2 साल</option>
+<option>2 से 3 साल</option>
+<option>3 साल से अधिक</option>
+</select>
 
-<label>फोन के बारे में जानकारी</label>
-<textarea id="details" placeholder="फोन की पूरी जानकारी लिखें"></textarea>
+<label>मोबाइल की स्थिति</label>
+<select id="condition">
+<option>बहुत अच्छी</option>
+<option>अच्छी</option>
+<option>सामान्य</option>
+<option>टूटा हुआ / खराब</option>
+</select>
 
-<button class="action" type="submit">मोबाइल की लिस्ट बनाएं</button>
+<label>आपकी मांगी हुई कीमत ₹</label>
+<input id="price" type="number" min="0" required placeholder="अपनी कीमत लिखें">
+
+<label>मोबाइल की फोटो</label>
+<input id="photo" type="file" accept="image/*">
+
+<img id="preview" class="hide">
+
+<label>अन्य जानकारी</label>
+<textarea id="notes" placeholder="मोबाइल में कोई समस्या हो तो बताएं"></textarea>
+
+<button class="action" type="submit">मोबाइल बेचने की रिक्वेस्ट भेजें</button>
 </form>
-<p class="small">नोट: यह ब्राउजर में लिस्ट बनाता है। सभी ग्राहकों को लिस्ट दिखाने के लिए ऑनलाइन डेटाबेस जोड़ना होगा।</p>
+<div id="sellstatus"></div>
 </div>
 </section>
 
-<section id="test" class="hidden">
+<section id="admin" class="hide">
 <div class="card">
-<h2>🔧 मोबाइल टेस्ट सेंटर</h2>
-<p>अपने फोन की शुरुआती जांच करें।</p>
-<button class="action" onclick="basicTest()">📱 डिवाइस जानकारी चेक करें</button>
-<div id="basicResult" class="result hidden"></div>
-
-<button class="action" onclick="cameraTest()">📷 कैमरा टेस्ट</button>
-<video id="video" autoplay playsinline style="width:100%;margin-top:10px"></video>
-
-<button class="action" onclick="touchTest()">👆 टच स्क्रीन टेस्ट</button>
-<div id="touchArea" style="height:150px;background:#e5f2ff;border:2px dashed #1682cf;border-radius:10px;text-align:center;padding:50px 5px" onclick="this.innerText='टच काम कर रहा है ✅'">यहाँ टच करें</div>
-
-<button class="action" onclick="soundTest()">🔊 स्पीकर टेस्ट</button>
-<button class="action" onclick="micTest()">🎤 माइक्रोफोन टेस्ट</button>
-<div id="testMessage" class="result hidden"></div>
-<p class="small">बैटरी हेल्थ, चार्जिंग, IMEI और अन्य हार्डवेयर की पूरी जांच के लिए फोन के निर्माता के डायग्नोस्टिक टूल की जरूरत हो सकती है।</p>
+<h2>Admin Dashboard</h2>
+<p>एडमिन ईमेल डालें।</p>
+<input id="adminemail" type="email" placeholder="Admin email">
+<button class="action" onclick="adminLogin()">Open Dashboard</button>
+<div id="adminpanel" class="hide">
+<h3>कुल रिक्वेस्ट: <span id="total">0</span></h3>
+<div id="requests"></div>
+<button class="action" onclick="loadRequests()">Refresh</button>
+</div>
 </div>
 </section>
 
-</div>
+</main>
 
 <footer>
-<h3>📱 Sell My Phone</h3>
-<p>पुराना फोन बेचें और अच्छा फोन खरीदें।</p>
-<p>आपका भरोसा हमारी पहचान ❤️</p>
+<p>SELL MY PHONE</p>
+<p>आपका भरोसा, हमारा काम ❤️</p>
 </footer>
 
 <script>
-let phones=[];
+const DB="https://sell-my-phone-f9025-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ADMIN="kishanbharti438@gmail.com";
+let testResults={};
 
 function show(id){
- document.querySelectorAll('.container section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- window.scrollTo(0,0);
- if(id==='buy')renderPhones();
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hide"));
+document.getElementById(id).classList.remove("hide");
 }
 
-let photos=[];
-document.getElementById('photo').addEventListener('change',function(){
- photos=[];
- document.getElementById('preview').innerHTML='';
- Array.from(this.files).slice(0,4).forEach(file=>{
- let reader=new FileReader();
- reader.onload=e=>{
- photos.push(e.target.result);
- let img=document.createElement('img');
- img.src=e.target.result;
- img.style.cssText='width:100%;height:90px;object-fit:contain';
- document.getElementById('preview').appendChild(img);
- };
- reader.readAsDataURL(file);
- });
+const testNames=[
+"Display Test","Touch Test","Camera Test",
+"Microphone Test","Speaker Test","Battery Information",
+"Charging Check","Wi-Fi Check","Bluetooth Check",
+"Network Check","Proximity Sensor","Motion Sensor",
+"Fingerprint Check"
+];
+
+function makeTests(){
+let html="";
+testNames.forEach((t,i)=>{
+html+=`<div class="result"><b>${t}</b><br>
+<button class="action test" onclick="runTest(${i})">Test करें</button>
+<span id="t${i}">अभी टेस्ट नहीं हुआ</span></div>`;
+});
+document.getElementById("tests").innerHTML=html;
+}
+
+async function runTest(i){
+let msg="इस ब्राउज़र में मैन्युअल जाँच आवश्यक है।";
+try{
+if(i===0){
+msg="स्क्रीन पर रंग और डेड पिक्सल अपनी आंखों से जाँचें।";
+window.open("data:text/html,<body style='background:white' onclick='this.style.background=this.style.background===\"white\"?\"black\":\"white\"'><h1 style='text-align:center'>Screen Test - Tap Screen</h1></body>","_blank");
+}
+if(i===1){
+msg="स्क्रीन के सभी हिस्सों को छूकर जाँचें।";
+}
+if(i===2){
+const s=await navigator.mediaDevices.getUserMedia({video:true});
+msg="कैमरा अनुमति मिली। कैमरा चालू है।";
+s.getTracks().forEach(t=>t.stop());
+}
+if(i===3){
+const s=await navigator.mediaDevices.getUserMedia({audio:true});
+msg="माइक अनुमति मिली।";
+s.getTracks().forEach(t=>t.stop());
+}
+if(i===4){
+msg="स्पीकर से आवाज चलाकर जाँचें।";
+let a=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=");
+await a.play().catch(()=>{});
+}
+if(i===5){
+msg=navigator.getBattery?"बैटरी जानकारी उपलब्ध है।":"बैटरी हेल्थ API उपलब्ध नहीं है।";
+if(navigator.getBattery){
+let b=await navigator.getBattery();
+msg="Battery Level: "+Math.round(b.level*100)+"%";
+}
+}
+if(i===6){
+msg="चार्जर लगाकर चार्जिंग आइकन और प्रतिशत में बदलाव देखें।";
+}
+if(i===7){
+msg="Wi-Fi सेटिंग खोलकर कनेक्शन जाँचें।";
+}
+if(i===8){
+msg="Bluetooth सेटिंग में डिवाइस खोजकर जाँचें।";
+}
+if(i===9){
+msg="नेटवर्क और इंटरनेट कनेक्शन जाँचें।";
+}
+if(i===10){
+msg="कॉल के दौरान कान के पास ले जाकर स्क्रीन बंद होने की जाँच करें।";
+}
+if(i===11){
+if(window.DeviceMotionEvent){
+msg="फोन हिलाकर सेंसर की प्रतिक्रिया देखें।";
+}else msg="सेंसर API उपलब्ध नहीं है।";
+}
+if(i===12){
+msg="फिंगरप्रिंट सेंसर में फिंगर जोड़कर जाँचें।";
+}
+}catch(e){msg="अनुमति नहीं मिली या यह टेस्ट उपलब्ध नहीं है।";}
+testResults[testNames[i]]=msg;
+document.getElementById("t"+i).innerText=msg;
+}
+
+function report(){
+let r=Object.entries(testResults).map(([k,v])=>k+": "+v).join("\n");
+document.getElementById("testresult").innerText=r||"अभी कोई टेस्ट नहीं किया गया।";
+}
+
+function getDevice(){
+document.getElementById("device").innerText=
+"Browser: "+navigator.userAgent+
+"\nPlatform: "+navigator.platform+
+"\nScreen: "+screen.width+" x "+screen.height+
+"\nLanguage: "+navigator.language+
+"\nOnline: "+navigator.onLine;
+}
+
+let photoData="";
+document.getElementById("photo").addEventListener("change",e=>{
+const file=e.target.files[0];
+if(!file)return;
+if(file.size>8*1024*1024){
+alert("फोटो 8 MB से छोटी चुनें");
+e.target.value="";
+return;
+}
+const reader=new FileReader();
+reader.onload=()=>{
+photoData=reader.result;
+const p=document.getElementById("preview");
+p.src=photoData;
+p.classList.remove("hide");
+};
+reader.readAsDataURL(file);
 });
 
-document.getElementById('sellForm').addEventListener('submit',function(e){
- e.preventDefault();
+async function saveData(path,data,method="POST"){
+const response=await fetch(DB+"/"+path+".json",{
+method,
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+if(!response.ok)throw new Error("Firebase database error: "+response.status);
+return response.json();
+}
 
- let p={
- id:Date.now(),
- seller:document.getElementById('seller').value,
- sellerPhone:document.getElementById('sellerPhone').value,
- brand:document.getElementById('brand').value,
- model:document.getElementById('model').value,
- ram:document.getElementById('ram').value,
- storage:document.getElementById('storage').value,
- price:document.getElementById('price').value,
- condition:document.getElementById('condition').value,
- city:document.getElementById('city').value,
- details:document.getElementById('details').value,
- photos:[...photos]
- };
-
- phones.push(p);
- try{localStorage.setItem('smpPhones',JSON.stringify(phones));}catch(err){}
- alert('आपका मोबाइल इस ब्राउजर की लिस्ट में जुड़ गया है।');
- this.reset();
- photos=[];
- document.getElementById('preview').innerHTML='';
- renderPhones();
- show('buy');
+document.getElementById("sellform").addEventListener("submit",async e=>{
+e.preventDefault();
+const data={
+name:name.value.trim(),
+phone:phone.value.trim(),
+city:city.value.trim(),
+brand:brand.value,
+model:model.value.trim(),
+ram:ram.value,
+storage:storage.value,
+age:age.value,
+condition:condition.value,
+price:Number(price.value),
+photo:photoData,
+notes:notes.value,
+status:"New",
+createdAt:new Date().toISOString()
+};
+const status=document.getElementById("sellstatus");
+status.innerText="रिक्वेस्ट भेजी जा रही है...";
+try{
+await saveData("requests",data);
+status.innerText="रिक्वेस्ट सफलतापूर्वक भेज दी गई! धन्यवाद ❤️";
+e.target.reset();
+photoData="";
+document.getElementById("preview").classList.add("hide");
+}catch(err){
+status.innerText="डेटा सेव नहीं हुआ। Firebase Database Rules जाँचें।";
+}
 });
 
-function loadPhones(){
- try{phones=JSON.parse(localStorage.getItem('smpPhones'))||[];}
- catch(e){phones=[];}
+function adminLogin(){
+if(document.getElementById("adminemail").value.trim().toLowerCase()!==ADMIN.toLowerCase()){
+alert("गलत ईमेल");
+return;
 }
-loadPhones();
-
-function renderPhones(){
- let q=(document.getElementById('search')?.value || document.getElementById('search2')?.value || '').toLowerCase();
- let html='';
- let filtered=phones.filter(p=>(p.brand+' '+p.model+' '+p.city).toLowerCase().includes(q));
-
- if(!filtered.length)html='<p>अभी कोई मोबाइल उपलब्ध नहीं है।</p>';
-
- filtered.forEach(p=>{
- let card=document.createElement('div');
- card.className='phone-card';
- let img=document.createElement('img');
- img.src=p.photos?.[0]||'';
- if(!img.src)img.style.display='none';
- card.appendChild(img);
- let title=document.createElement('h3');
- title.textContent=p.brand+' '+p.model;
- card.appendChild(title);
- let info=document.createElement('p');
- info.textContent=p.ram+' RAM | '+p.storage+' | '+p.condition+' | '+p.city;
- card.appendChild(info);
- let price=document.createElement('div');
- price.className='price';
- price.textContent='₹'+p.price;
- card.appendChild(price);
- let contact=document.createElement('button');
- contact.textContent='WhatsApp संपर्क';
- contact.onclick=()=>window.open('https://wa.me/91'+p.sellerPhone+'?text='+encodeURIComponent('नमस्ते, मुझे आपके '+p.model+' फोन में रुचि है।'),'_blank');
- card.appendChild(contact);
- document.getElementById('phoneList').appendChild(card.cloneNode(true));
- document.getElementById('phoneList2').appendChild(card);
- });
+document.getElementById("adminpanel").classList.remove("hide");
+loadRequests();
 }
 
-function basicTest(){
- let r=document.getElementById('basicResult');
- r.classList.remove('hidden');
- r.innerHTML='डिवाइस: '+navigator.userAgent+
- '<br>स्क्रीन: '+screen.width+' × '+screen.height+
- '<br>ऑनलाइन: '+(navigator.onLine?'हाँ':'नहीं')+
- '<br>टच सपोर्ट: '+(navigator.maxTouchPoints>0?'हाँ':'नहीं')+
- '<br>भाषा: '+navigator.language;
+async function loadRequests(){
+const box=document.getElementById("requests");
+box.innerText="लोड हो रहा है...";
+try{
+const r=await fetch(DB+"/requests.json");
+if(!r.ok)throw new Error();
+const data=await r.json();
+const entries=Object.entries(data||{}).reverse();
+document.getElementById("total").innerText=entries.length;
+box.innerHTML="";
+entries.forEach(([id,d])=>{
+const div=document.createElement("div");
+div.className="card";
+const title=document.createElement("h3");
+title.textContent=d.brand+" "+d.model;
+const details=document.createElement("p");
+details.textContent="नाम: "+d.name+"\nफोन: "+d.phone+"\nशहर: "+d.city+"\nRAM: "+d.ram+"\nStorage: "+d.storage+"\nमांगी कीमत: ₹"+d.price+"\nस्थिति: "+d.condition+"\nरिक्वेस्ट: "+d.status;
+div.append(title,details);
+if(d.photo){
+const img=document.createElement("img");
+img.src=d.photo;
+div.appendChild(img);
 }
-
-async function cameraTest(){
- try{
- let stream=await navigator.mediaDevices.getUserMedia({video:true});
- document.getElementById('video').srcObject=stream;
- }catch(e){alert('कैमरा अनुमति नहीं मिली या कैमरा उपलब्ध नहीं है। HTTPS पर खोलकर अनुमति दें।');}
-}
-
-function touchTest(){
- document.getElementById('testMessage').classList.remove('hidden');
- document.getElementById('testMessage').innerText='टच टेस्ट के लिए ऊपर नीले बॉक्स पर अलग-अलग जगह छुएँ।';
-}
-
-function soundTest(){
- let u=new SpeechSynthesisUtterance('स्पीकर टेस्ट सफल');
- speechSynthesis.speak(u);
-}
-
-async function micTest(){
- try{
- let stream=await navigator.mediaDevices.getUserMedia({audio:true});
- document.getElementById('testMessage').classList.remove('hidden');
- document.getElementById('testMessage').innerText='माइक्रोफोन की अनुमति मिल गई। टेस्ट पूरा करने के बाद पेज बंद करें।';
- stream.getTracks().forEach(t=>t.stop());
- }catch(e){alert('माइक्रोफोन की अनुमति नहीं मिली।');}
-}
-
-renderPhones();
-</script>
-
-<!-- Firebase Database Connection -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAWnqdmfEyh3MQe7ZUFpuQPX5cyS2D_qoc",
-  authDomain: "sell-my-phone-f9025.firebaseapp.com",
-  databaseURL: "https://sell-my-phone-f9025-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "sell-my-phone-f9025",
-  storageBucket: "sell-my-phone-f9025.firebasestorage.app",
-  messagingSenderId: "1089742221736",
-  appId: "1:1089742221736:web:676855d47d577c1540ad9d"
+const done=document.createElement("button");
+done.className="action";
+done.textContent="Purchased / Complete";
+done.onclick=async()=>{
+await saveData("requests/"+id+"/status","Purchased","PUT");
+loadRequests();
 };
+div.appendChild(done);
+box.appendChild(div);
+});
+}catch(e){
+box.innerText="रिक्वेस्ट नहीं मिली। Database Rules जाँचें।";
+}
+}
 
-firebase.initializeApp(firebaseConfig);
-const database = firebase.database();
-
-console.log("Sell My Phone Database Connected!");
+makeTests();
 </script>
-
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAWnqdmfEyh3MQe7ZUFpuQPX5cyS2D_qoc",
-  authDomain: "sell-my-phone-f9025.firebaseapp.com",
-  databaseURL: "https://sell-my-phone-f9025-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "sell-my-phone-f9025",
-  storageBucket: "sell-my-phone-f9025.firebasestorage.app",
-  messagingSenderId: "1089742221736",
-  appId: "1:1089742221736:web:676855d47d577c1540ad9d"
-};
-
-firebase.initializeApp(firebaseConfig);
-const database = firebase.database();
-
-console.log("Sell My Phone Database Connected!");
-</script>
-
 </body>
 </html>
