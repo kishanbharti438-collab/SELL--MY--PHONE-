@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell My Phone</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+header {
+  background: #102b50;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+header h1 { margin: 0; }
+.container {
+  padding: 16px;
+  max-width: 600px;
+  margin: auto;
+}
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px #0001;
+}
+button {
+  background: #087bda;
+  color: white;
+  border: 0;
+  padding: 13px;
+  border-radius: 9px;
+  width: 100%;
+  font-size: 16px;
+  margin-top: 10px;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  box-sizing: border-box;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+}
+.result {
+  color: #087bda;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Sell My Phone</h1>
+<p>पुराना मोबाइल बेचें, सही कीमत पाएं</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📱 Mobile Testing</h2>
+<p>अपने मोबाइल के टेस्ट करें</p>
+<button onclick="test('Screen')">Screen Test</button>
+<button onclick="test('Battery')">Battery Test</button>
+<button onclick="test('Camera')">Camera Test</button>
+<button onclick="test('Internet')">Internet Test</button>
+<button onclick="test('Location')">Location Test</button>
+<p id="testResult" class="result"></p>
+</div>
+
+<div class="card">
+<h2>📋 मोबाइल की जानकारी भरें</h2>
+
+<form id="sellForm">
+<input id="brand" placeholder="मोबाइल कंपनी" required>
+
+<input id="model" placeholder="मोबाइल मॉडल" required>
+
+<select id="condition">
+<option value="">मोबाइल की स्थिति चुनें</option>
+<option>बिल्कुल नया जैसा</option>
+<option>अच्छी स्थिति</option>
+<option>सामान्य स्थिति</option>
+<option>टूटा हुआ / खराब</option>
+</select>
+
+<input id="storage" placeholder="RAM और Storage">
+
+<input id="price" type="number" placeholder="आपकी उम्मीद की कीमत">
+
+<input id="phone" type="tel" placeholder="आपका मोबाइल नंबर" required>
+
+<button type="submit">मोबाइल बेचने के लिए भेजें</button>
+</form>
+<p id="formResult"></p>
+</div>
+
+<div class="card">
+<h2>🤝 Sell My Phone</h2>
+<p>हमसे संपर्क करके अपना पुराना मोबाइल बेचें।</p>
+<p>जल्द ही मोबाइल की सही कीमत जानने की सुविधा मिलेगी।</p>
+</div>
+
+</div>
+
+<script>
+function test(name) {
+  let result = document.getElementById("testResult");
+
+  if(name === "Battery") {
+    result.innerText = "Battery Level: " +
+      (navigator.getBattery ?
+      "बैटरी जानकारी उपलब्ध होने पर दिखाई जाएगी" :
+      "इस ब्राउज़र में उपलब्ध नहीं है");
+  }
+  else if(name === "Internet") {
+    result.innerText = navigator.onLine ?
+      "Internet Connected" : "Internet Disconnected";
+  }
+  else if(name === "Location") {
+    if(navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        () => result.innerText = "Location permission working",
+        () => result.innerText = "Location permission नहीं मिली"
+      );
+    } else {
+      result.innerText = "Location उपलब्ध नहीं";
+    }
+  }
+  else if(name === "Camera") {
+    result.innerText = "Camera test के लिए अनुमति और कैमरा एक्सेस जरूरी है।";
+  }
+  else {
+    result.innerText = "Screen test: अपनी स्क्रीन पर रंग और टच जांचें।";
+  }
+}
+
+document.getElementById("sellForm").addEventListener("submit",
+function(e) {
+  e.preventDefault();
+
+  let data = {
+    brand: document.getElementById("brand").value,
+    model: document.getElementById("model").value,
+    condition: document.getElementById("condition").value,
+    storage: document.getElementById("storage").value,
+    price: document.getElementById("price").value,
+    phone: document.getElementById("phone").value
+  };
+
+  document.getElementById("formResult").innerText =
+    "आपकी जानकारी इस डेमो में तैयार हो गई है। अभी सर्वर पर नहीं भेजी गई है।";
+
+  console.log(data);
+});
+</script>
+
+</body>
+</html>
