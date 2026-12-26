@@ -54,8 +54,41 @@ function go(id,btn){document.querySelectorAll(".view").forEach(x=>x.classList.re
 function searchModels(){let q=document.getElementById("modelSearch").value.toLowerCase();let box=document.getElementById("modelResults");box.innerHTML="";let found=models.filter(m=>m.toLowerCase().includes(q));if(!found.length){box.innerHTML='<p class="muted">मॉडल नहीं मिला — नीचे खुद लिखें।</p>';return;}found.forEach(m=>{let bt=document.createElement("button");bt.type="button";bt.textContent=m;bt.onclick=()=>chooseModel(m);box.appendChild(bt);});}
 function chooseModel(m){let b=m.split(" ")[0];document.getElementById("brand").value=b==="iPhone"?"Apple":b;document.getElementById("model").value=m;go("tests");}
 function brandModels(){document.getElementById("model").value=document.getElementById("brand").value+" ";}
-function makeTests(){document.getElementById("testList").innerHTML=testItems.map((t,i)=>'<div class="testrow"><div><b>'+t[0]+'</b><small>'+t[1]+'</small><small id="testState'+i+'">अभी नहीं जाँचा</small></div><button class="btn secondary" onclick="runTest('+i+')">जाँच / Mark</button></div>').join("");document.getElementById("functionChecks").innerHTML=["स्क्रीन और टच सही","पावर / वॉल्यूम बटन सही","चार्जिंग सही","बैटरी सामान्य","कैमरा सही","माइक और स्पीकर सही","Wi-Fi / Bluetooth सही","फिंगरप्रिंट / फेस अनलॉक सही"].map((x,i)=>'<label class="check"><input type="checkbox" id="fn'+i+'">'+x+'</label>').join("");}
-async function runTest(i){let msg="मैन्युअल जाँच करें और परिणाम स्वयं कन्फर्म करें।";try{if(i===2||i===3){let s=await navigator.mediaDevices.getUserMedia({video:i===2,audio:i===3});msg="ब्राउज़र अनुमति सफल। हार्डवेयर गुणवत्ता खुद जाँचें।";s.getTracks().forEach(t=>t.stop());}else if(i===5){let a=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=");await a.play().catch(()=>{});msg="ऑडियो प्ले ट्रिगर किया। स्पीकर सुनकर जाँचें।";}else if(i===0){window.open("data:text/html,<body style='margin:0;background:white;color:black;text-align:center' onclick='this.style.background=this.style.background===\"white\"?\"black\":\"white\"'><h1>स्क्रीन टेस्ट — टैप करें</h1><p>सफेद/काली स्क्रीन बदलें</p></body>","_blank");msg="टेस्ट विंडो खुली; स्क्रीन को देखकर खुद पुष्टि करें।";}else if(i===6){msg="चार्जर लगाकर चार्जिंग आइकन और प्रतिशत में बदलाव देखें।";}else msg="गाइडेड मैन्युअल चेक: सही होने पर नीचे Done दबाएँ।";}catch(e){msg="परमिशन नहीं मिला या यह ब्राउज़र टेस्ट उपलब्ध नहीं। मैन्युअल चेक करें।";}if(confirm(msg+"\n\nक्या आपने यह जाँच पूरी कर ली?")){tests[testItems[i][0]]="Done";document.getElementById("testState"+i).textContent="✓ आपने जाँच पूरी मार्क की";}else document.getElementById("testState"+i).textContent="मैन्युअल जाँच बाकी";}
+function makeTests(){document.getElementById("testList").innerHTML=testItems.map((t,i)=>'<div class="testrow"><div><b>'+t[0]+'</b><small>'+t[1]+'</small><small id="testState'+i+'">⏳ टेस्ट बाकी</small></div><button class="btn secondary" onclick="runTest('+i+')">टेस्ट शुरू</button></div>').join("");document.getElementById("functionChecks").innerHTML=["स्क्रीन और टच सही","पावर / वॉल्यूम बटन सही","चार्जिंग सही","बैटरी सामान्य","कैमरा सही","माइक और स्पीकर सही","Wi-Fi / Bluetooth सही","फिंगरप्रिंट / फेस अनलॉक सही"].map((x,i)=>'<label class="check"><input type="checkbox" id="fn'+i+'">'+x+'</label>').join("");}
+async function runTest(i){
+const instruction=testItems[i][1];
+document.getElementById("testState"+i).textContent="🔄 निर्देश पढ़ें और टेस्ट करें";
+let msg="टेस्ट निर्देश: "+instruction+"\\n\\nफोन पर जाँच पूरी करें, फिर OK दबाएँ।";
+try{
+if(i===2||i===3){
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw Error("Browser test unavailable");
+let stream=await navigator.mediaDevices.getUserMedia({video:i===2,audio:i===3});
+msg=i===2?"कैमरा अनुमति मिली। अब स्क्रीन पर कैमरा चालू करके देखें कि तस्वीर साफ आ रही है या नहीं।":"माइक अनुमति मिली। अब रिकॉर्डिंग/आवाज की जाँच करें कि आवाज साफ रिकॉर्ड हो रही है या नहीं।";
+stream.getTracks().forEach(t=>t.stop());
+}else if(i===0){
+window.open("data:text/html,<body style='margin:0;background:white;color:black;text-align:center' onclick='this.style.background=this.style.background===\\\"white\\\"?\\\"black\\\":\\\"white\\\\"'><h1>स्क्रीन टेस्ट — टैप करें</h1><p>सफेद/काली स्क्रीन बदलें और डेड पिक्सल/लाइन देखें</p></body>","_blank");
+msg="स्क्रीन टेस्ट खुला। सफेद/काली स्क्रीन देखें, टच करें और लाइन/डेड पिक्सल जाँचें।";
+}else if(i===5){
+let audio=new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=");
+await audio.play().catch(()=>{});
+msg="टेस्ट टोन चलाने की कोशिश हुई। क्या फोन के स्पीकर से आवाज साफ सुनाई दी?";
+}
+}catch(e){msg="फोन/ब्राउज़र से यह टेस्ट अपने आप पूरा नहीं हो सका।\\nनिर्देश के अनुसार मैन्युअल जाँच करें।";}
+if(confirm(msg+"\\n\\nक्या जाँच में सब सही मिला?")){
+tests[testItems[i][0]]="PASS";
+document.getElementById("testState"+i).textContent="✅ PASS — ग्राहक ने सही पुष्टि की";
+}else{
+if(confirm("क्या समस्या मिली? OK = FAIL, Cancel = RETEST")){
+tests[testItems[i][0]]="FAIL";
+document.getElementById("testState"+i).textContent="❌ FAIL — समस्या बताई गई";
+}else{
+tests[testItems[i][0]]="RETEST";
+document.getElementById("testState"+i).textContent="🔁 RETEST — दोबारा जाँचें";
+}
+}
+document.getElementById("testSummary").classList.remove("hide");
+document.getElementById("testSummary").textContent="टेस्ट रिजल्ट: "+Object.values(tests).filter(x=>x==="PASS").length+" PASS • "+Object.values(tests).filter(x=>x==="FAIL").length+" FAIL • "+Object.values(tests).filter(x=>x==="RETEST").length+" RETEST";
+}
 function makeQuote(){let p=Number(document.getElementById("originalPrice").value);if(!p){p=12000;}let a=document.getElementById("age").value,c=document.getElementById("condition").value,d=document.getElementById("damage").value;let f=a==="6 महीने से कम"?.82:a==="6 महीने से 1 साल"?.7:a==="1 से 2 साल"?.56:a==="2 से 3 साल"?.4:.27;if(c==="बहुत अच्छी")f+=.08;else if(c==="अच्छी")f+=.03;else if(c==="खराब / टूटा हुआ")f-=.2;if(d==="हल्की खरोंच")f-=.04;if(d==="क्रैक / टूट-फूट")f-=.22;if(document.getElementById("screenReplaced").value==="हाँ")f-=.12;f=Math.max(.05,Math.min(.9,f));let lo=Math.round(p*f*.85/100)*100,hi=Math.round(p*f*1.15/100)*100;lastQuote={low:lo,high:hi};document.getElementById("quotePrice").textContent="₹"+lo.toLocaleString("en-IN")+" – ₹"+hi.toLocaleString("en-IN");go("quote");}
 function getLocation(){let out=document.getElementById("locationStatus");if(!navigator.geolocation){out.textContent="इस ब्राउज़र में GPS नहीं है। शहर खुद लिखें।";return;}out.textContent="लोकेशन अनुमति माँगी जा रही है…";navigator.geolocation.getCurrentPosition(async p=>{try{let r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+p.coords.latitude+"&lon="+p.coords.longitude);let d=await r.json(),a=d.address||{};document.getElementById("city").value=[a.city,a.town,a.village,a.county,a.state].filter(Boolean).join(", ");out.textContent="लोकेशन भरी गई — कृपया जाँच लें।";}catch(e){out.textContent="GPS मिला, शहर नाम नहीं मिला। शहर खुद लिखें।";}},()=>out.textContent="लोकेशन अनुमति नहीं मिली। शहर खुद लिखें।",{timeout:12000});}
 document.getElementById("photo").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;if(f.size>700000){alert("कृपया 700 KB से छोटी फोटो चुनें (Firebase में सेव करने के लिए)।");e.target.value="";return;}let r=new FileReader();r.onload=()=>{photoData=r.result;let p=document.getElementById("preview");p.src=photoData;p.classList.remove("hide");};r.readAsDataURL(f);});
