@@ -124,7 +124,7 @@ img{max-width:100%;border-radius:10px}
 <option>3 साल से अधिक</option>
 </select>
 
-<label>मोबाइल की स्थिति</label>
+<label>मॉडल के अनुसार मूल खरीद कीमत (₹) — कीमत अनुमान के लिए</label>\n<input id="originalPrice" type="number" min="0" placeholder="यदि पता हो तो मूल कीमत लिखें">\n\n<label>मोबाइल की स्थिति</label>
 <select id="condition">
 <option>बहुत अच्छी</option>
 <option>अच्छी</option>
@@ -132,7 +132,7 @@ img{max-width:100%;border-radius:10px}
 <option>टूटा हुआ / खराब</option>
 </select>
 
-<label>आपकी मांगी हुई कीमत ₹</label>
+<div class="result"><b>अनुमानित रीसेल रेंज</b><div id="estimate">मॉडल, उम्र और स्थिति भरने पर अनुमान दिखेगा।</div><button class="action" type="button" onclick="calculateEstimate()">कीमत का अनुमान लगाएं</button><p><small>यह शुरुआती अनुमान है, लाइव बाजार भाव या खरीद की गारंटी नहीं। फाइनल ऑफर मोबाइल की जाँच के बाद होगा।</small></p></div>\n\n<label>आपकी मांगी हुई कीमत ₹</label>
 <input id="price" type="number" min="0" required placeholder="अपनी कीमत लिखें">
 
 <label>मोबाइल की फोटो</label>
@@ -263,7 +263,7 @@ let r=Object.entries(testResults).map(([k,v])=>k+": "+v).join("\n");
 document.getElementById("testresult").innerText=r||"अभी कोई टेस्ट नहीं किया गया।";
 }
 
-function getDevice(){
+function getLocation(){\nconst out=document.getElementById("locationstatus");\nif(!navigator.geolocation){out.innerText="इस डिवाइस/ब्राउज़र में लोकेशन सुविधा नहीं है।";return;}\nout.innerText="लोकेशन अनुमति माँगी जा रही है...";\nnavigator.geolocation.getCurrentPosition(async p=>{\nconst lat=p.coords.latitude,lon=p.coords.longitude;\ntry{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);const d=await r.json();const a=d.address||{};document.getElementById("city").value=[a.city,a.town,a.village,a.county,a.state].filter(Boolean).join(", ")||`${lat.toFixed(4)}, ${lon.toFixed(4)}`;out.innerText="लोकेशन भर दी गई। कृपया सही होने की पुष्टि करें।";}catch(e){document.getElementById("city").value=`${lat.toFixed(4)}, ${lon.toFixed(4)}`;out.innerText="GPS लोकेशन मिली; शहर का नाम स्वतः नहीं मिला।";}\n},e=>{out.innerText="लोकेशन नहीं मिली: अनुमति दें या शहर खुद लिखें।";},{enableHighAccuracy:true,timeout:12000});\n}\n\nfunction calculateEstimate(){\nconst base=Number(document.getElementById("originalPrice").value);\nconst age=document.getElementById("age").value;\nconst condition=document.getElementById("condition").value;\nif(!base||base<=0){document.getElementById("estimate").innerText="अनुमान के लिए मूल खरीद कीमत भरें।";return;}\nlet factor=0.65;\nif(age==="6 महीने से कम")factor=0.85;else if(age==="6 महीने से 1 साल")factor=0.75;else if(age==="1 से 2 साल")factor=0.60;else if(age==="2 से 3 साल")factor=0.45;else factor=0.30;\nif(condition==="बहुत अच्छी")factor+=0.08;else if(condition==="अच्छी")factor+=0.03;else if(condition==="सामान्य")factor-=0.08;else factor-=0.25;\nfactor=Math.max(0.08,Math.min(0.90,factor));\nconst low=Math.round(base*factor*0.85/100)*100,high=Math.round(base*factor*1.15/100)*100;\ndocument.getElementById("estimate").innerText=`₹${low.toLocaleString("en-IN")} – ₹${high.toLocaleString("en-IN")} (मॉडल की बाजार कीमत और जाँच से बदल सकता है)`;\n}\n\nfunction getDevice(){
 document.getElementById("device").innerText=
 "Browser: "+navigator.userAgent+
 "\nPlatform: "+navigator.platform+
